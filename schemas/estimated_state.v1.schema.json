@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ahmetefeerz/gps-imu-sensor-fusion/schemas/estimated_state.v1.schema.json",
+  "title": "gpsfusion.estimated_state v1",
+  "description": "One estimated vehicle state per line (JSON Lines). Units: s, m, m/s, m/s^2. Frame: local ENU plane (x east, y north). Fields are null when estimation_status is 'invalid'.",
+  "type": "object",
+  "required": ["schema", "schema_version", "estimator", "frame", "timestamp", "position", "velocity",
+               "acceleration", "covariance", "estimation_status", "time_since_gps_s"],
+  "additionalProperties": true,
+  "$defs": {
+    "vec2": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "row4": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}
+  },
+  "properties": {
+    "schema": {"const": "gpsfusion.estimated_state"},
+    "schema_version": {"type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$"},
+    "estimator": {"type": "string", "enum": ["kf", "ekf", "imu_dr"]},
+    "frame": {"const": "ENU"},
+    "timestamp": {"type": "number", "minimum": 0, "description": "Seconds since scenario start."},
+    "position": {"oneOf": [{"$ref": "#/$defs/vec2"}, {"type": "null"}], "description": "m"},
+    "velocity": {"oneOf": [{"$ref": "#/$defs/vec2"}, {"type": "null"}], "description": "m/s"},
+    "acceleration": {"oneOf": [{"$ref": "#/$defs/vec2"}, {"type": "null"}], "description": "m/s^2, world frame, bias-corrected IMU"},
+    "covariance": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["order", "matrix"],
+          "properties": {
+            "order": {"const": ["px", "py", "vx", "vy"]},
+            "matrix": {"type": "array", "items": {"$ref": "#/$defs/row4"}, "minItems": 4, "maxItems": 4}
+          }
+        }
+      ]
+    },
+    "estimation_status": {"type": "string", "enum": ["initializing", "nominal", "dead_reckoning", "degraded", "invalid"]},
+    "time_since_gps_s": {"type": ["number", "null"], "minimum": 0}
+  }
+}

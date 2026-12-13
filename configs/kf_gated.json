@@ -1,0 +1,4 @@
+{
+  "name": "kf_gated",
+  "filter": {"gate_probability": 0.9999, "kf_heading_error_std": 0.05}
+}

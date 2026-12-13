@@ -1,0 +1,4 @@
+{
+  "name": "high_dropout",
+  "gps": {"dropout_prob": 0.5}
+}

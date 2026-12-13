@@ -1,0 +1,7 @@
+{
+  "name": "high_noise",
+  "imu": {"accel_noise_std": 0.2, "gyro_noise_std": 0.01, "accel_bias_init_std": 0.2,
+          "accel_bias_rw_std": 0.01, "gyro_bias_init_std": 0.01, "gyro_bias_rw_std": 0.0005},
+  "gps": {"position_noise_std": 8.0},
+  "filter": {"initial_position_std": 8.0}
+}

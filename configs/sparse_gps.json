@@ -1,0 +1,4 @@
+{
+  "name": "sparse_gps",
+  "gps": {"rate_hz": 0.2}
+}

@@ -1,0 +1,4 @@
+{
+  "name": "gps_outage",
+  "gps": {"outages_s": [[40.0, 70.0]]}
+}

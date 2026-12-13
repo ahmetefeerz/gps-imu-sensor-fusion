@@ -1,0 +1,6 @@
+{
+  "name": "low_noise",
+  "imu": {"accel_noise_std": 0.01, "gyro_noise_std": 0.0005, "accel_bias_init_std": 0.01,
+          "accel_bias_rw_std": 0.0005, "gyro_bias_init_std": 0.0005, "gyro_bias_rw_std": 0.00002},
+  "gps": {"position_noise_std": 1.0}
+}
