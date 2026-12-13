@@ -20,7 +20,7 @@ _Last updated: 2026-12-13_
 | Versioned JSON Lines contract `gpsfusion.estimated_state` 1.0.0 + JSON Schema + reference reader + `export` command | `test_contract_records_validate_against_schema` (jsonschema), `test_cli_export_and_health` |
 | Health check (`python main.py health`, exit code) | returns `status: ok` |
 | README (theory, LaTeX equations, KF vs EKF, noise, methodology, measured results, limitations), LICENSE (MIT), requirements, pyproject, .gitignore | files present |
-| GitHub Actions workflow (Ubuntu + Windows, Python 3.10 + 3.12) | written, **not yet run** (repo not pushed) |
+| GitHub Actions workflow (Ubuntu + Windows, Python 3.10 + 3.12) | run 49056691749 passed on all 4 jobs (health check, full test suite, smoke experiment) |
 
 ## Key measured results (30 seeds, nominal)
 - Position RMSE: GPS 4.23 m, IMU-only 182 m, linear KF 5.19 m, **EKF 2.35 m**.
@@ -30,7 +30,6 @@ _Last updated: 2026-12-13_
 - At 0.2 Hz GPS, the EKF (4.71 m) is worse than raw GPS (4.19 m).
 
 ## Remaining / not done
-- CI not run on GitHub: the repository has not been pushed.
 - No real sensor data replay (the brief asks for synthetic data only).
 
 ## Known issues / limitations
